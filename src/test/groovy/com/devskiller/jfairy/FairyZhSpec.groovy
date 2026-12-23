@@ -2,6 +2,7 @@ package com.devskiller.jfairy
 
 import com.devskiller.jfairy.producer.company.Company
 import com.devskiller.jfairy.producer.person.Person
+import com.devskiller.jfairy.producer.person.locale.zh.ZhNationalIdentityCardNumberProvider
 
 import spock.lang.Specification
 
@@ -30,6 +31,7 @@ class FairyZhSpec extends Specification {
         Person person = fairy.person()
         then:
         person.nationalIdentityCardNumber.length() == 18
+        ZhNationalIdentityCardNumberProvider.isValid(person.nationalIdentityCardNumber)
     }
 
     def "Should create empty since Chinese id number is the only citizen id in China"() {
