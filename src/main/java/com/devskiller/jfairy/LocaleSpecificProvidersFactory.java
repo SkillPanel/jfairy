@@ -99,7 +99,7 @@ final class LocaleSpecificProvidersFactory {
             case IT -> createItProviders(dataMaster, baseProducer, dateProducer);
             case SK -> createSkProviders(dataMaster, baseProducer, dateProducer);
             case SV -> createSvProviders(dataMaster, baseProducer, dateProducer);
-            case ZH -> createZhProviders(dataMaster, baseProducer);
+            case ZH -> createZhProviders(dataMaster, baseProducer, dateProducer);
             case DE -> createDeProviders(dataMaster, baseProducer);
             case KA -> createKaProviders(dataMaster, baseProducer);
             case BR -> createBrProviders(dataMaster, baseProducer);
@@ -206,10 +206,11 @@ final class LocaleSpecificProvidersFactory {
     }
 
     private static LocaleSpecificProviders createZhProviders(DataMaster dataMaster,
-                                                             BaseProducer baseProducer) {
+                                                             BaseProducer baseProducer,
+                                                             DateProducer dateProducer) {
         return new LocaleSpecificProviders(
                 new NoNationalIdentificationNumberFactory(),
-                new ZhNationalIdentityCardNumberProvider(baseProducer),
+                new ZhNationalIdentityCardNumberProvider(dateProducer, baseProducer),
                 new ZhVATIdentificationNumberProvider(baseProducer),
                 new ZhAddressProvider(dataMaster, baseProducer),
                 new ZhPassportNumberProvider(baseProducer)
