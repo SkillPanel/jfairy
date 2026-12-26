@@ -235,7 +235,7 @@ public class DefaultPersonProvider implements PersonProvider {
         if (nationalIdentityCardNumber != null) {
             return;
         }
-        nationalIdentityCardNumber = nationalIdentityCardNumberProvider.get();
+        nationalIdentityCardNumber = nationalIdentityCardNumberProvider.get(dateOfBirth, sex);
     }
 
     @Override
