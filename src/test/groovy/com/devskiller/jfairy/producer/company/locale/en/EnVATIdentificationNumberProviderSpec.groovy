@@ -38,9 +38,7 @@ class EnVATIdentificationNumberProviderSpec extends Specification {
             Integer areaNumber = Integer.parseInt(areaPart)
 
         expect:
-            for (char digit : areaPart.toCharArray()) {
-                digit.isDigit()
-            }
+            areaPart.toCharArray().every { it.isDigit() }
             !EnVATIdentificationNumberProvider.EXCLUDED_NUMBERS.contains(areaNumber)
     }
 
@@ -49,9 +47,7 @@ class EnVATIdentificationNumberProviderSpec extends Specification {
             String serialPart = vatIdentificationNumber.substring(serialPartBeginningIndex, vatIdentificationNumberLength)
 
         expect:
-            for (char digit : serialPart.toCharArray()) {
-                digit.isDigit()
-            }
+            serialPart.toCharArray().every { it.isDigit() }
     }
 
 }

@@ -42,9 +42,7 @@ class EsNationalIdentityCardNumberProviderSpec extends Specification {
             String numbers = esNationalIdentityCardNumber.substring(0, hyphenPos)
 
         expect:
-            for (char digit : numbers.toCharArray()) {
-                digit.isDigit()
-            }
+            numbers.toCharArray().every { it.isDigit() }
     }
 
     def "should generate number with letter after the hyphen"() {

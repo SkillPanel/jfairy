@@ -42,9 +42,7 @@ class EnNationalIdentityCardNumberProviderSpec extends Specification {
             int incorrectAreaNumber = 666
 
         expect:
-            for (char digit : areaPart.toCharArray()) {
-                digit.isDigit()
-            }
+            areaPart.toCharArray().every { it.isDigit() }
             areaNumber >= minAreaPartNumber && areaNumber <= maxAreaPartNumber
             areaNumber != incorrectAreaNumber
     }
@@ -57,9 +55,7 @@ class EnNationalIdentityCardNumberProviderSpec extends Specification {
             int maxGroupNumber = 99
 
         expect:
-            for (char digit : groupPart.toCharArray()) {
-                digit.isDigit()
-            }
+            groupPart.toCharArray().every { it.isDigit() }
             groupNumber >= minGroupNumber && groupNumber <= maxGroupNumber
     }
 
@@ -71,9 +67,7 @@ class EnNationalIdentityCardNumberProviderSpec extends Specification {
             int maxSerialNumber = 9999
 
         expect:
-            for (char digit : serialPart.toCharArray()) {
-                digit.isDigit()
-            }
+            serialPart.toCharArray().every { it.isDigit() }
             serialNumber >= minSerialNumber && serialNumber <= maxSerialNumber
     }
 
