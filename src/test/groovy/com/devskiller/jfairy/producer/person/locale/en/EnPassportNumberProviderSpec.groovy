@@ -24,9 +24,7 @@ class EnPassportNumberProviderSpec extends Specification {
     }
 
     def "should contain only digits and letters"() {
-        for (Character character : passportNumber) {
-            expect:
-                character.isDigit() || character.isLetter()
-        }
+        expect:
+            passportNumber.toCharArray().every { it.isDigit() || it.isLetter() }
     }
 }
