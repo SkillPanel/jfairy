@@ -30,9 +30,7 @@ class EnNationalIdentityCardNumberProviderSpec extends Specification {
 
     def "should generate number divided by hyphens"() {
         expect:
-            for (int index : partsDividedAtChars) {
-                nationalIdentityCardNumber.charAt(index) == ('-' as char)
-            }
+            partsDividedAtChars.every { nationalIdentityCardNumber.charAt(it) == ('-' as char) }
     }
 
     def "should generate number with valid area part"() {
